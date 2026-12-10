@@ -1,0 +1,73 @@
+
+version: "3.8"
+
+services:
+
+  frontend:
+    image: klaudias97/kutyapp-frontend:1.0
+    ports:
+      - "8080:80"
+    networks:
+      - frontend-network
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+
+  backend:
+    image: klaudias97/kutyapp-backend:1.0
+    networks:
+      - frontend-network
+      - backend-network
+    secrets:
+      - db_password
+    environment:
+      TZ: Europe/Budapest
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: any
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: kutyapp
+      POSTGRES_USER: kutyuser
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - backend-network
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      restart_policy:
+        condition: any
+
+networks:
+  frontend-network:
+    driver: overlay
+
+  backend-network:
+    driver: overlay
+
+volumes:
+  postgres-data:
+
+secrets:
+  db_password:
+    external: true

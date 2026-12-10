@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KutyApp - Kutyasétáltatás</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>🐾 KutyApp</h1>
+        <p>Boldog kutyák, gondtalan gazdik.</p>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <h2>Minden kutyának jár egy boldog séta!</h2>
+            <p>Foglalj időpontot kedvenced következő kalandjára!</p>
+        </section>
+
+        <section class="booking-card">
+
+            <h2>Időpontfoglalás</h2>
+
+            <form id="booking-form">
+
+                <label for="owner_name">Gazdi neve</label>
+                <input type="text" id="owner_name"
+                       maxlength="100" required>
+
+                <label for="dog_name">Kutya neve</label>
+                <input type="text" id="dog_name"
+                       maxlength="100" required>
+
+                <label for="booking_date">Dátum</label>
+                <input type="date" id="booking_date" required>
+
+                <label for="booking_time">Időpont</label>
+                <select id="booking_time" required>
+                </select>
+
+                <label for="duration">Séta időtartama</label>
+                <select id="duration" required>
+                    <option value="30">30 perc</option>
+                    <option value="60">60 perc</option>
+                </select>
+
+                <button type="submit">
+                    🐾 Időpont lefoglalása
+                </button>
+
+            </form>
+
+            <p id="message" role="status"></p>
+
+        </section>
+
+        <section class="booking-card">
+
+            <h2>Lefoglalt séták</h2>
+
+            <div id="bookings-list">
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>KutyApp | Docker Swarm projekt</p>
+    </footer>
+
+</body>
+</html>
